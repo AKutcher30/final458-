@@ -7,9 +7,127 @@ import streamlit as st
 import pickle
 import pandas as pd
 
+# ---------------------------------------------------------
+# 1. PAGE SETUP
+# ---------------------------------------------------------
+
+st.set_page_config(
+    page_title="Loan Approval Prediction",
+    page_icon="📋",
+    layout="centered"
+)
 
 # ---------------------------------------------------------
-# 1. Load Model
+# 2. NC STATE STYLE
+# ---------------------------------------------------------
+
+st.markdown(
+    """
+    <style>
+
+    /* White background and black text */
+    .stApp {
+        background-color: white;
+        color: black;
+    }
+
+    /* Main banner */
+    .main-banner {
+        background-color: #CC0000;
+        color: white;
+        padding: 22px;
+        text-align: center;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .main-banner h1 {
+        color: white;
+        margin: 0;
+        font-size: 32px;
+    }
+
+    /* Section headers */
+    .section-header {
+        color: #CC0000;
+        font-size: 21px;
+        font-weight: bold;
+        border-bottom: 2px solid #CC0000;
+        padding-bottom: 6px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* Labels */
+    label {
+        color: black !important;
+    }
+
+    /* Input text */
+    input, textarea {
+        color: black !important;
+    }
+
+    /* Predict button */
+    .stButton > button {
+        background-color: #CC0000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        width: 100%;
+    }
+
+    .stButton > button:hover {
+        background-color: #990000;
+        color: white;
+    }
+
+    /* Result boxes */
+    .approval-box {
+        background-color: #e8f5e9;
+        border-left: 6px solid #2e7d32;
+        padding: 18px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+
+    .denial-box {
+        background-color: #ffebee;
+        border-left: 6px solid #c62828;
+        padding: 18px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+
+    .result-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+# ---------------------------------------------------------
+# 3. PAGE TITLE
+# ---------------------------------------------------------
+
+st.markdown(
+    """
+    <div class="main-banner">
+        <h1>Loan Approval Decision</h1>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+# ---------------------------------------------------------
+# 4. LOAD MODEL
 # ---------------------------------------------------------
 
 @st.cache_resource
@@ -17,12 +135,10 @@ def load_model():
     with open("my_model.pkl", "rb") as file:
         return pickle.load(file)
 
-
 model = load_model()
 
-
 # ---------------------------------------------------------
-# 2. Model Columns
+# 5. MODEL COLUMNS
 # ---------------------------------------------------------
 
 model_columns = [
@@ -53,169 +169,8 @@ model_columns = [
     'Lender_C'
 ]
 
-
 # ---------------------------------------------------------
-# 3. Page Configuration
-# ---------------------------------------------------------
-
-st.set_page_config(
-    page_title="Loan Approval Model",
-    page_icon="🏦",
-    layout="wide"
-)
-
-
-# ---------------------------------------------------------
-# 4. Custom Styling
-# ---------------------------------------------------------
-
-st.markdown("""
-<style>
-
-.stApp {
-    background-color: #F4F6F8;
-}
-
-.main-header {
-    background-color: #17324D;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
-
-.main-header h1 {
-    color: white;
-    margin-bottom: 5px;
-}
-
-.main-header p {
-    color: #D9E2EC;
-    margin-bottom: 0px;
-}
-
-.section-header {
-    color: #17324D;
-    font-size: 22px;
-    font-weight: 700;
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.decision-card {
-    background-color: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0px 3px 10px rgba(0,0,0,0.08);
-    margin-top: 25px;
-}
-
-.approved {
-    color: #16803C;
-    font-size: 36px;
-    font-weight: 800;
-}
-
-.denied {
-    color: #C0392B;
-    font-size: 36px;
-    font-weight: 800;
-}
-
-.info-card {
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
-    margin-top: 20px;
-}
-
-div.stButton > button {
-    width: 100%;
-    background-color: #17324D;
-    color: white;
-    font-size: 18px;
-    font-weight: 600;
-    border-radius: 8px;
-    padding: 12px;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# ---------------------------------------------------------
-# 5. Sidebar
-# ---------------------------------------------------------
-
-with st.sidebar:
-
-    st.markdown(
-        """
-        <h2 style="color:white;">🏦 LoanLens</h2>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-
-    st.markdown(
-        """
-        <p style="color:#D9E2EC;">
-        <b>Model</b><br>
-        Logistic Regression
-        </p>
-
-        <p style="color:#D9E2EC;">
-        <b>Target</b><br>
-        Loan Approval
-        </p>
-
-        <p style="color:#D9E2EC;">
-        <b>Classification Threshold</b><br>
-        50%
-        </p>
-
-        <p style="color:#D9E2EC;">
-        <b>Class Weight</b><br>
-        1 : 5
-        </p>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-
-    st.markdown(
-        """
-        <p style="color:#D9E2EC;">
-        <b>Decision Guide</b><br><br>
-        Enter the applicant's information and select
-        <b>Predict Loan Approval</b> to receive the model's
-        predicted decision.
-        </p>
-        """,
-        unsafe_allow_html=True
-    )
-
-
-# ---------------------------------------------------------
-# 6. Main Header
-# ---------------------------------------------------------
-
-st.markdown(
-    """
-    <div class="main-header">
-        <h1>Loan Approval Decision</h1>
-        <p>BUS 458 Interactive Decision Tool</p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# ---------------------------------------------------------
-# 7. Applicant Profile
+# 6. APPLICANT PROFILE
 # ---------------------------------------------------------
 
 st.markdown(
@@ -223,41 +178,30 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-col1, col2 = st.columns(2)
+employment_status = st.selectbox(
+    "Employment Status",
+    ["Full-time", "Part-time", "Unemployed"]
+)
 
-with col1:
-    employment_status = st.selectbox(
-        "Employment Status",
-        [
-            "full_time",
-            "part_time",
-            "unemployed"
-        ],
-        format_func=lambda x: x.replace("_", " ").title()
-    )
-
-with col2:
-    employment_sector = st.selectbox(
-        "Employment Sector",
-        [
-            "communication_services",
-            "consumer_discretionary",
-            "consumer_staples",
-            "energy",
-            "financials",
-            "health_care",
-            "industrials",
-            "information_technology",
-            "materials",
-            "real_estate",
-            "utilities"
-        ],
-        format_func=lambda x: x.replace("_", " ").title()
-    )
-
+employment_sector = st.selectbox(
+    "Employment Sector",
+    [
+        "Communication Services",
+        "Consumer Discretionary",
+        "Consumer Staples",
+        "Energy",
+        "Financials",
+        "Health Care",
+        "Industrials",
+        "Information Technology",
+        "Materials",
+        "Real Estate",
+        "Utilities"
+    ]
+)
 
 # ---------------------------------------------------------
-# 8. Financial Profile
+# 7. FINANCIAL PROFILE
 # ---------------------------------------------------------
 
 st.markdown(
@@ -265,35 +209,22 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-col1, col2, col3 = st.columns(3)
+monthly_income = st.number_input(
+    "Monthly Gross Income",
+    min_value=0.0,
+    value=5000.0,
+    step=100.0
+)
 
-with col1:
-    granted_loan = st.number_input(
-        "Granted Loan Amount",
-        min_value=0.0,
-        value=10000.0,
-        step=500.0
-    )
-
-with col2:
-    monthly_income = st.number_input(
-        "Monthly Gross Income",
-        min_value=0.0,
-        value=5000.0,
-        step=250.0
-    )
-
-with col3:
-    monthly_housing = st.number_input(
-        "Monthly Housing Payment",
-        min_value=0.0,
-        value=1500.0,
-        step=100.0
-    )
-
+monthly_housing = st.number_input(
+    "Monthly Housing Payment",
+    min_value=0.0,
+    value=1500.0,
+    step=50.0
+)
 
 # ---------------------------------------------------------
-# 9. Credit Profile
+# 8. CREDIT PROFILE
 # ---------------------------------------------------------
 
 st.markdown(
@@ -301,27 +232,21 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-col1, col2 = st.columns(2)
+fico_score = st.number_input(
+    "FICO Score",
+    min_value=300,
+    max_value=850,
+    value=700,
+    step=1
+)
 
-with col1:
-    fico_score = st.number_input(
-        "FICO Score",
-        min_value=300,
-        max_value=850,
-        value=700,
-        step=1
-    )
-
-with col2:
-    bankrupt_foreclose = st.selectbox(
-        "Ever Bankrupt or Foreclose?",
-        [0, 1],
-        format_func=lambda x: "Yes" if x == 1 else "No"
-    )
-
+bankrupt_foreclose = st.selectbox(
+    "Ever Bankrupt or Foreclose",
+    ["No", "Yes"]
+)
 
 # ---------------------------------------------------------
-# 10. Loan Details
+# 9. LOAN DETAILS
 # ---------------------------------------------------------
 
 st.markdown(
@@ -329,120 +254,127 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-col1, col2 = st.columns(2)
-
-with col1:
-    reason = st.selectbox(
-        "Reason for Loan",
-        [
-            "credit_card_refinancing",
-            "debt_conslidation",
-            "home_improvement",
-            "major_purchase",
-            "other"
-        ],
-        format_func=lambda x: x.replace("_", " ").title()
-    )
-
-with col2:
-    lender = st.selectbox(
-        "Lender",
-        ["A", "B", "C"]
-    )
-
-
-# ---------------------------------------------------------
-# 11. Prediction Button
-# ---------------------------------------------------------
-
-st.markdown("---")
-
-predict_button = st.button(
-    "Predict Loan Approval"
+loan_amount = st.number_input(
+    "Granted Loan Amount",
+    min_value=0.0,
+    value=10000.0,
+    step=500.0
 )
 
+reason = st.selectbox(
+    "Loan Reason",
+    [
+        "Credit Card Refinancing",
+        "Debt Consolidation",
+        "Home Improvement",
+        "Major Purchase",
+        "Other"
+    ]
+)
 
-if predict_button:
+lender = st.selectbox(
+    "Lender",
+    ["A", "B", "C"]
+)
 
-    # -----------------------------------------------------
-    # Create applicant DataFrame
-    # -----------------------------------------------------
+# ---------------------------------------------------------
+# 10. PREDICTION
+# ---------------------------------------------------------
 
-    input_data = pd.DataFrame({
-        "Reason": [reason],
-        "Granted_Loan_Amount": [granted_loan],
-        "FICO_score": [fico_score],
-        "Employment_Status": [employment_status],
-        "Employment_Sector": [employment_sector],
-        "Monthly_Gross_Income": [monthly_income],
-        "Monthly_Housing_Payment": [monthly_housing],
-        "Ever_Bankrupt_or_Foreclose": [bankrupt_foreclose],
-        "Lender": [lender]
-    })
+st.write("")
 
+if st.button("Predict Loan Approval"):
 
-    # -----------------------------------------------------
-    # One-hot encode categorical variables
-    # -----------------------------------------------------
-
-    input_data_encoded = pd.get_dummies(
-        input_data,
-        columns=[
-            "Reason",
-            "Employment_Status",
-            "Employment_Sector",
-            "Lender"
-        ],
-        drop_first=True
+    # Create empty input row using the exact model columns
+    input_data = pd.DataFrame(
+        0,
+        index=[0],
+        columns=model_columns
     )
 
+    # Numeric variables
+    input_data["Granted_Loan_Amount"] = loan_amount
+    input_data["FICO_score"] = fico_score
+    input_data["Monthly_Gross_Income"] = monthly_income
+    input_data["Monthly_Housing_Payment"] = monthly_housing
+
+    # Binary variable
+    input_data["Ever_Bankrupt_or_Foreclose"] = (
+        1 if bankrupt_foreclose == "Yes" else 0
+    )
+
+    # Reason
+    reason_column_map = {
+        "Credit Card Refinancing": "Reason_credit_card_refinancing",
+        "Debt Consolidation": "Reason_debt_conslidation",
+        "Home Improvement": "Reason_home_improvement",
+        "Major Purchase": "Reason_major_purchase",
+        "Other": "Reason_other"
+    }
+
+    input_data[reason_column_map[reason]] = 1
+
+    # Employment status
+    if employment_status == "Part-time":
+        input_data["Employment_Status_part_time"] = 1
+    elif employment_status == "Unemployed":
+        input_data["Employment_Status_unemployed"] = 1
+
+    # Employment sector
+    sector_column_map = {
+        "Communication Services":
+            "Employment_Sector_communication_services",
+        "Consumer Discretionary":
+            "Employment_Sector_consumer_discretionary",
+        "Consumer Staples":
+            "Employment_Sector_consumer_staples",
+        "Energy":
+            "Employment_Sector_energy",
+        "Financials":
+            "Employment_Sector_financials",
+        "Health Care":
+            "Employment_Sector_health_care",
+        "Industrials":
+            "Employment_Sector_industrials",
+        "Information Technology":
+            "Employment_Sector_information_technology",
+        "Materials":
+            "Employment_Sector_materials",
+        "Real Estate":
+            "Employment_Sector_real_estate",
+        "Utilities":
+            "Employment_Sector_utilities"
+    }
+
+    input_data[sector_column_map[employment_sector]] = 1
+
+    # Lender
+    if lender == "B":
+        input_data["Lender_B"] = 1
+    elif lender == "C":
+        input_data["Lender_C"] = 1
+
+    # Make sure columns are in exact model order
+    input_data = input_data[model_columns]
 
     # -----------------------------------------------------
-    # Add any model columns missing from the applicant
+    # 11. PREDICTION
     # -----------------------------------------------------
 
-    for column in model_columns:
-
-        if column not in input_data_encoded.columns:
-            input_data_encoded[column] = 0
-
+    prediction = model.predict(input_data)[0]
+    approval_probability = model.predict_proba(input_data)[0][1]
 
     # -----------------------------------------------------
-    # Keep only model columns in exact training order
-    # -----------------------------------------------------
-
-    input_data_encoded = input_data_encoded[
-        model_columns
-    ]
-
-
-    # -----------------------------------------------------
-    # Make Prediction
-    # -----------------------------------------------------
-
-    prediction = model.predict(
-        input_data_encoded
-    )[0]
-
-    probabilities = model.predict_proba(
-        input_data_encoded
-    )[0]
-
-    approval_probability = probabilities[1]
-
-
-    # -----------------------------------------------------
-    # Display Prediction
+    # 12. DISPLAY RESULT
     # -----------------------------------------------------
 
     if prediction == 1:
 
         st.markdown(
             f"""
-            <div class="decision-card">
-                <div class="approved">✓ LOAN APPROVED</div>
-
-                <p style="font-size:20px;">
+            <div class="approval-box">
+                <div class="result-title">✓ LOAN APPROVED</div>
+                <p>
                     Predicted approval probability:
                     <b>{approval_probability:.1%}</b>
                 </p>
@@ -455,10 +387,9 @@ if predict_button:
 
         st.markdown(
             f"""
-            <div class="decision-card">
-                <div class="denied">✕ LOAN NOT APPROVED</div>
-
-                <p style="font-size:20px;">
+            <div class="denial-box">
+                <div class="result-title">✕ LOAN NOT APPROVED</div>
+                <p>
                     Predicted approval probability:
                     <b>{approval_probability:.1%}</b>
                 </p>
@@ -466,53 +397,3 @@ if predict_button:
             """,
             unsafe_allow_html=True
         )
-
-
-# ---------------------------------------------------------
-# 12. Model Information
-# ---------------------------------------------------------
-
-st.markdown(
-    """
-    <div class="info-card">
-
-        <h3 style="color:#17324D;">
-            Model Information
-        </h3>
-
-        <p>
-            <b>Algorithm:</b> Logistic Regression
-        </p>
-
-        <p>
-            <b>C:</b> 0.5
-        </p>
-
-        <p>
-            <b>Class Weight:</b> 1:5
-        </p>
-
-        <p>
-            <b>Accuracy:</b> 79.59%
-        </p>
-
-        <p>
-            <b>Precision:</b> 26.83%
-        </p>
-
-        <p>
-            <b>Recall:</b> 51.06%
-        </p>
-
-        <p>
-            <b>F1 Score:</b> 35.18%
-        </p>
-
-        <p>
-            <b>ROC-AUC:</b> 76.64%
-        </p>
-
-    </div>
-    """,
-    unsafe_allow_html=True
-)
