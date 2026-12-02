@@ -6,15 +6,6 @@ Final Project Loan Approval Model
 import streamlit as st
 import pickle
 import pandas as pd
-
-st.write("Python environment test")
-
-try:
-    import sklearn
-    st.write("scikit-learn version:", sklearn.__version__)
-except Exception as e:
-    st.error(f"scikit-learn import failed: {e}")
-    st.stop()
     
 # ---------------------------------------------------------
 # 1. PAGE CONFIGURATION & MODEL LOADING
