@@ -1,3 +1,4 @@
+```python
 # -*- coding: utf-8 -*-
 """
 Final Project Loan Approval Model
@@ -52,12 +53,10 @@ st.markdown(
     """
     <style>
 
-    /* Main background */
     .stApp {
         background-color: #F4F6F8;
     }
 
-    /* Header */
     .main-header {
         background-color: #17324D;
         padding: 25px 30px;
@@ -77,7 +76,6 @@ st.markdown(
         font-size: 16px;
     }
 
-    /* Section headers */
     .section-header {
         color: #17324D;
         font-size: 21px;
@@ -86,7 +84,6 @@ st.markdown(
         margin-bottom: 12px;
     }
 
-    /* Decision card */
     .decision-card {
         background-color: white;
         padding: 30px;
@@ -131,7 +128,6 @@ st.markdown(
         margin-top: 8px;
     }
 
-    /* Information card */
     .info-card {
         background-color: white;
         padding: 20px;
@@ -140,7 +136,6 @@ st.markdown(
         margin-top: 20px;
     }
 
-    /* Sidebar */
     section[data-testid="stSidebar"] {
         background-color: #17324D;
     }
@@ -331,3 +326,245 @@ with col2:
         "Ever Bankrupt or Foreclose?",
         [0, 1],
         format_func=lambda x: "No" if x == 0 else "Yes"
+    )
+
+
+st.divider()
+
+
+# ---------------------------------------------------------
+# LOAN DETAILS
+# ---------------------------------------------------------
+
+st.markdown("### 📄 Loan Details")
+
+col1, col2 = st.columns(2)
+
+with col1:
+
+    reason = st.selectbox(
+        "Reason for Loan",
+        [
+            "credit_card_refinancing",
+            "home_improvement",
+            "other",
+            "cover_an_unexpected_cost",
+            "major_purchase",
+            "debt_conslidation"
+        ]
+    )
+
+
+with col2:
+
+    lender = st.selectbox(
+        "Lender",
+        ["A", "B", "C"]
+    )
+
+
+# ---------------------------------------------------------
+# 6. DATA PREPROCESSING
+# ---------------------------------------------------------
+
+# Assemble the live user inputs into a 1-row DataFrame
+
+input_data = pd.DataFrame({
+    "Reason": [reason],
+    "Granted_Loan_Amount": [granted_loan],
+    "FICO_score": [fico_score],
+    "Employment_Status": [employment_status],
+    "Employment_Sector": [employment_sector],
+    "Monthly_Gross_Income": [monthly_income],
+    "Monthly_Housing_Payment": [monthly_housing],
+    "Ever_Bankrupt_or_Foreclose": [bankruptcy],
+    "Lender": [lender]
+})
+
+
+# ---------------------------------------------------------
+# 7. ONE-HOT ENCODE CATEGORICAL VARIABLES
+# ---------------------------------------------------------
+
+input_data_encoded = pd.get_dummies(
+    input_data,
+    columns=[
+        "Reason",
+        "Employment_Status",
+        "Employment_Sector",
+        "Lender"
+    ],
+    drop_first=True
+)
+
+
+# ---------------------------------------------------------
+# 8. ALIGN COLUMNS TO TRAINING DATA
+# ---------------------------------------------------------
+
+for col in model_columns:
+
+    if col not in input_data_encoded.columns:
+        input_data_encoded[col] = 0
+
+
+# Reorder columns to match training order exactly
+
+input_data_encoded = input_data_encoded[model_columns]
+
+
+# ---------------------------------------------------------
+# 9. SCALE NUMERIC VARIABLES
+# ---------------------------------------------------------
+
+numeric_cols = [
+    "Granted_Loan_Amount",
+    "FICO_score",
+    "Monthly_Gross_Income",
+    "Monthly_Housing_Payment"
+]
+
+
+input_data_scaled = input_data_encoded.copy()
+
+
+input_data_scaled[numeric_cols] = scaler.transform(
+    input_data_encoded[numeric_cols]
+)
+
+
+# ---------------------------------------------------------
+# 10. PREDICTION & BUSINESS LOGIC
+# ---------------------------------------------------------
+
+st.divider()
+
+if st.button(
+    "Evaluate Loan Application",
+    type="primary",
+    use_container_width=True
+):
+
+    # Get prediction
+
+    prediction = model.predict(
+        input_data_scaled
+    )[0]
+
+    # Get probabilities
+
+    probabilities = model.predict_proba(
+        input_data_scaled
+    )[0]
+
+
+    # Probability of Approval = Class 1
+
+    approval_probability = probabilities[1]
+
+
+    # -----------------------------------------------------
+    # 11. DECISION RESULT
+    # -----------------------------------------------------
+
+    st.markdown(
+        '<div class="section-header">Loan Decision</div>',
+        unsafe_allow_html=True
+    )
+
+
+    if prediction == 1:
+
+        st.markdown(
+            f"""
+            <div class="decision-card">
+                <div class="decision-title">
+                    Model Prediction
+                </div>
+
+                <div class="decision-approved">
+                    ✓ APPROVED
+                </div>
+
+                <div class="probability">
+                    {approval_probability * 100:.1f}%
+                </div>
+
+                <div class="decision-text">
+                    Estimated probability of loan approval
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.success(
+            f"The model predicts that this applicant is "
+            f"likely to be approved, with an estimated "
+            f"approval probability of "
+            f"{approval_probability * 100:.1f}%."
+        )
+
+
+    else:
+
+        st.markdown(
+            f"""
+            <div class="decision-card">
+                <div class="decision-title">
+                    Model Prediction
+                </div>
+
+                <div class="decision-denied">
+                    ✕ NOT APPROVED
+                </div>
+
+                <div class="probability">
+                    {approval_probability * 100:.1f}%
+                </div>
+
+                <div class="decision-text">
+                    Estimated probability of loan approval
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.warning(
+            f"The model predicts that this applicant is "
+            f"unlikely to be approved, with an estimated "
+            f"approval probability of "
+            f"{approval_probability * 100:.1f}%."
+        )
+
+
+    # -----------------------------------------------------
+    # 12. MODEL INFORMATION
+    # -----------------------------------------------------
+
+    st.markdown(
+        """
+        <div class="info-card">
+
+        <h4>About this Model</h4>
+
+        <p>
+        This application uses the final Logistic Regression
+        model developed for the BUS 458 final project.
+        The model predicts the likelihood of loan approval
+        using applicant financial, employment, credit,
+        and lender information.
+        </p>
+
+        <p>
+        A probability of at least 50% is classified as
+        <strong>Approved</strong>, consistent with the
+        classification threshold used in the project.
+        </p>
+
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+```
