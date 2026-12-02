@@ -1,4 +1,3 @@
-```python
 # -*- coding: utf-8 -*-
 """
 Final Project Loan Approval Model
@@ -567,4 +566,3 @@ if st.button(
         """,
         unsafe_allow_html=True
     )
-```
