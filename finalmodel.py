@@ -6,7 +6,7 @@ Final Project Loan Approval Model
 import streamlit as st
 import pickle
 import pandas as pd
-    
+
 # ---------------------------------------------------------
 # 1. PAGE CONFIGURATION & MODEL LOADING
 # ---------------------------------------------------------
@@ -17,7 +17,6 @@ st.set_page_config(
     layout="wide"
 )
 
-
 # Updated way to load for performance
 # (Essential for GitHub/Streamlit Cloud deployment)
 @st.cache_resource
@@ -25,21 +24,12 @@ def load_model():
     with open("my_model.pkl", "rb") as file:
         return pickle.load(file)
 
-
-@st.cache_resource
-def load_scaler():
-    with open("scaler.pkl", "rb") as file:
-        return pickle.load(file)
-
-
 @st.cache_resource
 def load_feature_columns():
     with open("feature_columns.pkl", "rb") as file:
         return pickle.load(file)
 
-
 model = load_model()
-scaler = load_scaler()
 model_columns = load_feature_columns()
 
 
@@ -412,27 +402,7 @@ input_data_encoded = input_data_encoded[model_columns]
 
 
 # ---------------------------------------------------------
-# 9. SCALE NUMERIC VARIABLES
-# ---------------------------------------------------------
-
-numeric_cols = [
-    "Granted_Loan_Amount",
-    "FICO_score",
-    "Monthly_Gross_Income",
-    "Monthly_Housing_Payment"
-]
-
-
-input_data_scaled = input_data_encoded.copy()
-
-
-input_data_scaled[numeric_cols] = scaler.transform(
-    input_data_encoded[numeric_cols]
-)
-
-
-# ---------------------------------------------------------
-# 10. PREDICTION & BUSINESS LOGIC
+# 9. PREDICTION & BUSINESS LOGIC
 # ---------------------------------------------------------
 
 st.divider()
@@ -446,13 +416,13 @@ if st.button(
     # Get prediction
 
     prediction = model.predict(
-        input_data_scaled
+        input_data_encoded
     )[0]
 
     # Get probabilities
 
     probabilities = model.predict_proba(
-        input_data_scaled
+        input_data_encoded
     )[0]
 
 
@@ -462,7 +432,7 @@ if st.button(
 
 
     # -----------------------------------------------------
-    # 11. DECISION RESULT
+    # 10. DECISION RESULT
     # -----------------------------------------------------
 
     st.markdown(
@@ -538,7 +508,7 @@ if st.button(
 
 
     # -----------------------------------------------------
-    # 12. MODEL INFORMATION
+    # 11. MODEL INFORMATION
     # -----------------------------------------------------
 
     st.markdown(
