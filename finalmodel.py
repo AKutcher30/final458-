@@ -108,6 +108,28 @@ st.markdown(
         margin-bottom: 8px;
     }
 
+        /* White input boxes with thin black borders */
+    .stTextInput input,
+    .stNumberInput input,
+    .stSelectbox div[data-baseweb="select"] > div {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid black !important;
+        border-radius: 4px !important;
+    }
+
+    /* Keep dropdown text black */
+    .stSelectbox div[data-baseweb="select"] span {
+        color: black !important;
+    }
+
+    /* Black border when an input is selected */
+    .stTextInput input:focus,
+    .stNumberInput input:focus {
+        border: 1px solid black !important;
+        box-shadow: none !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True
