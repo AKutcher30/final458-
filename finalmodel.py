@@ -18,7 +18,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# 2. NC STATE STYLE
+# 2. 
 # ---------------------------------------------------------
 
 st.markdown(
@@ -72,24 +72,53 @@ st.markdown(
        WHITE INPUT BOXES - NO BORDERS
        ----------------------------------------------------- */
 
-    .stTextInput input,
-    .stNumberInput input,
-    .stSelectbox div[data-baseweb="select"] > div {
+    /* Number inputs */
+    [data-testid="stNumberInput"] div[data-baseweb="input"],
+    [data-testid="stNumberInput"] div[data-baseweb="base-input"] {
+        background-color: white !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    [data-testid="stNumberInput"] input {
         background-color: white !important;
         color: black !important;
         border: none !important;
         box-shadow: none !important;
     }
 
-    /* Keep dropdown text black */
-    .stSelectbox div[data-baseweb="select"] span {
+    /* Number input +/- buttons */
+    [data-testid="stNumberInput"] button {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Select boxes */
+    [data-testid="stSelectbox"] div[data-baseweb="select"],
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    [data-testid="stSelectbox"] div[data-baseweb="base-input"] {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Select box text */
+    [data-testid="stSelectbox"] div[data-baseweb="select"] span {
         color: black !important;
     }
 
-    /* Remove borders when inputs are selected */
-    .stTextInput input:focus,
-    .stNumberInput input:focus,
-    .stSelectbox div[data-baseweb="select"] > div:focus {
+    /* Select box arrow */
+    [data-testid="stSelectbox"] svg {
+        fill: black !important;
+    }
+
+    /* Remove focus outlines */
+    [data-testid="stNumberInput"] input:focus,
+    [data-testid="stSelectbox"] div[data-baseweb="select"]:focus,
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus {
         border: none !important;
         box-shadow: none !important;
         outline: none !important;
@@ -139,6 +168,7 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
 
 # ---------------------------------------------------------
 # 3. PAGE TITLE
