@@ -72,33 +72,42 @@ st.markdown(
        WHITE INPUT BOXES - NO BORDERS
        ----------------------------------------------------- */
 
-    /* Number inputs */
-    [data-testid="stNumberInput"] div[data-baseweb="input"],
-    [data-testid="stNumberInput"] div[data-baseweb="base-input"] {
-        background-color: white !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    [data-testid="stNumberInput"] input {
+    /* ALL NUMBER INPUT ELEMENTS */
+    [data-testid="stNumberInput"] * {
+        background: white !important;
         background-color: white !important;
         color: black !important;
         border: none !important;
         box-shadow: none !important;
+    }
+
+    /* Number input text */
+    [data-testid="stNumberInput"] input {
+        background: white !important;
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        -webkit-text-fill-color: black !important;
     }
 
     /* Number input +/- buttons */
     [data-testid="stNumberInput"] button {
+        background: white !important;
         background-color: white !important;
         color: black !important;
         border: none !important;
-        box-shadow: none !important;
     }
 
-    /* Select boxes */
-    [data-testid="stSelectbox"] div[data-baseweb="select"],
-    [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-    [data-testid="stSelectbox"] div[data-baseweb="base-input"] {
+    /* Number input icons */
+    [data-testid="stNumberInput"] svg {
+        fill: black !important;
+        color: black !important;
+    }
+
+    /* ALL SELECT BOX ELEMENTS */
+    [data-testid="stSelectbox"] * {
+        background: white !important;
         background-color: white !important;
         color: black !important;
         border: none !important;
@@ -106,21 +115,20 @@ st.markdown(
     }
 
     /* Select box text */
-    [data-testid="stSelectbox"] div[data-baseweb="select"] span {
+    [data-testid="stSelectbox"] span {
         color: black !important;
+        -webkit-text-fill-color: black !important;
     }
 
     /* Select box arrow */
     [data-testid="stSelectbox"] svg {
         fill: black !important;
+        color: black !important;
     }
 
-    /* Remove focus outlines */
-    [data-testid="stNumberInput"] input:focus,
-    [data-testid="stSelectbox"] div[data-baseweb="select"]:focus,
-    [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus {
-        border: none !important;
-        box-shadow: none !important;
+    /* Remove focus effects */
+    [data-testid="stNumberInput"] *,
+    [data-testid="stSelectbox"] * {
         outline: none !important;
     }
 
