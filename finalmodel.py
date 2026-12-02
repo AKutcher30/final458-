@@ -68,6 +68,33 @@ st.markdown(
         color: black !important;
     }
 
+    /* -----------------------------------------------------
+       WHITE INPUT BOXES - NO BORDERS
+       ----------------------------------------------------- */
+
+    .stTextInput input,
+    .stNumberInput input,
+    .stSelectbox div[data-baseweb="select"] > div {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Keep dropdown text black */
+    .stSelectbox div[data-baseweb="select"] span {
+        color: black !important;
+    }
+
+    /* Remove borders when inputs are selected */
+    .stTextInput input:focus,
+    .stNumberInput input:focus,
+    .stSelectbox div[data-baseweb="select"] > div:focus {
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
     /* Predict button */
     .stButton > button {
         background-color: #CC0000;
@@ -106,28 +133,6 @@ st.markdown(
         font-size: 22px;
         font-weight: bold;
         margin-bottom: 8px;
-    }
-
-        /* White input boxes with thin black borders */
-    .stTextInput input,
-    .stNumberInput input,
-    .stSelectbox div[data-baseweb="select"] > div {
-        background-color: white !important;
-        color: black !important;
-        border: 1px solid black !important;
-        border-radius: 4px !important;
-    }
-
-    /* Keep dropdown text black */
-    .stSelectbox div[data-baseweb="select"] span {
-        color: black !important;
-    }
-
-    /* Black border when an input is selected */
-    .stTextInput input:focus,
-    .stNumberInput input:focus {
-        border: 1px solid black !important;
-        box-shadow: none !important;
     }
 
     </style>
